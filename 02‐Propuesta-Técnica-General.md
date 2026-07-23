@@ -26,10 +26,10 @@ La solución estará integrada mediante una arquitectura de microservicios que p
 
 ## 🔗 Navegación rápida
 
-- [3. 03-Objetivos Específicos](03-Objetivos)
-- [4. 04-Propuesta de Solución](04-Solucion)
-- [5. 05-Fuentes de Datos](05-Datos)
-- [7. 06-Variables del Modelo](06-Variables)
-- [9. 07-Índice de Eficiencia Energética](07-IEE)
-- [10. 08-Pipeline de Ciencia de Datos](08-Pipeline)
-- [11. 09-Modelos de Machine Learning](09-Modelos)
+- [3. Objetivos Específicos](03-Objetivos)
+- [4. Propuesta de Solución](04-Solucion)
+- [5. Fuentes de Datos](05-Datos)
+- [7. Variables del Modelo](06-Variables)
+- [9. Índice de Eficiencia Energética](07-IEE)
+- [10. Pipeline de Ciencia de Datos](08-Pipeline)
+- [11. Modelos de Machine Learning](09-Modelos)
