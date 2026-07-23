@@ -21,15 +21,3 @@ Finalmente, la propuesta busca transformar datos de consumo en información úti
 Desarrollar una solución integral basada en Ciencia de Datos e Inteligencia Artificial que permita analizar el comportamiento energético de viviendas y pequeños establecimientos, calcular un Índice de Eficiencia Energética (IEE), clasificar el nivel de eficiencia del consumo y generar recomendaciones personalizadas orientadas a optimizar el uso de la energía, reducir el costo económico asociado y promover hábitos de consumo sostenibles.
 
 La solución estará integrada mediante una arquitectura de microservicios que permita incorporar el modelo de Machine Learning dentro de una aplicación escalable y preparada para su despliegue en la nube.
-
----
-
-## 🔗 Navegación rápida
-
-- [3. Objetivos Específicos](03-Objetivos)
-- [4. Propuesta de Solución](04-Solucion)
-- [5. Fuentes de Datos](05-Datos)
-- [7. Variables del Modelo](06-Variables)
-- [9. Índice de Eficiencia Energética](07-IEE)
-- [10. Pipeline de Ciencia de Datos](08-Pipeline)
-- [11. Modelos de Machine Learning](09-Modelos)
