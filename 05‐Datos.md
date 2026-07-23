@@ -67,3 +67,27 @@ El proceso de integración incluirá las siguientes etapas:
 5. Construcción del dataset consolidado, listo para el entrenamiento y evaluación de los modelos de Machine Learning
 
 Como resultado de este proceso, se obtendrá un conjunto de datos enriquecido que combinará información relacionada con los patrones temporales de consumo, las características de la vivienda, los hábitos de uso y otros factores relevantes para el cálculo del Índice de Eficiencia Energética (IEE).
+
+```text
+Dataset 1
+(Household Power Consumption)
+│
+│
+▼
+Limpieza y Estandarización
+│
+│
+▼
+Selección de Variables Relevantes
+│
+│
+▼
+Feature Engineering
+│
+│
+▼
+Dataset Consolidado
+│
+▼
+Entrenamiento del Modelo
+```
