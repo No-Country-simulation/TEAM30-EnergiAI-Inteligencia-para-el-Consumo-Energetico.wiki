@@ -5,7 +5,7 @@ Aquí encontrarás la descripción del proyecto, desde la propuesta general, pre
 
 ## Resumen Ejecutivo del Proyecto
 
-* Ciencia de Datos:
+* Ciencia de Datos: Python + scikit-learn
 
 * Backend: Java + Spring Boot (API REST)
 
