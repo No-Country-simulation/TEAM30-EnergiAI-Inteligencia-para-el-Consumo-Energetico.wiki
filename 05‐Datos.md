@@ -1,93 +1,223 @@
-# 5. Fuentes de Datos
+# 05 – Datos
 
-Para el desarrollo de EnergiAI se utilizarán dos conjuntos de datos públicos relacionados con el consumo energético residencial. La combinación de ambos permitirá representar tanto el comportamiento temporal del consumo eléctrico como las características propias de la vivienda y sus habitantes.
+## 1. Fuentes de Datos
 
-La selección de estos datasets responde al objetivo de construir un modelo más robusto mediante la integración de información complementaria.
+Para el desarrollo de EnergiAI se utilizaron dos conjuntos de datos públicos relacionados con el consumo energético residencial:
 
----
+- **Smart Home Energy Consumption**
+- **Household Power Consumption (UCI)**
 
-## Dataset 1: Household Power Consumption
+Ambas fuentes fueron utilizadas con propósitos diferentes dentro del proyecto.
 
-Este conjunto de datos contiene mediciones reales del consumo eléctrico residencial registradas durante varios años, proporcionando una base sólida para el análisis de patrones de consumo en diferentes escalas temporales.
+El dataset **Smart Home Energy Consumption** constituye la fuente principal para la construcción del conjunto de datos utilizado durante el modelado de Machine Learning, debido a que contiene información relacionada con el consumo energético de los hogares, sus características y las condiciones asociadas al consumo.
 
-A partir de este dataset será posible analizar:
+El dataset **Household Power Consumption (UCI)** se utilizó como fuente complementaria para el análisis exploratorio y como referencia para identificar patrones temporales del consumo energético, especialmente aquellos relacionados con el comportamiento durante determinados horarios.
 
-- Consumo energético diario, semanal y mensual
-- Horarios de mayor demanda (horas pico)
-- Patrones de consumo a lo largo del tiempo
-- Variaciones estacionales del consumo
-- Tendencias históricas del comportamiento energético
-
-Este conjunto constituye la principal fuente de información para comprender la evolución temporal del consumo eléctrico.
+Por lo tanto, los datasets **no se combinaron directamente registro a registro ni se utilizaron conjuntamente como un único dataset de entrenamiento**.
 
 ---
 
-## Dataset 2: Smart Home Energy Consumption
+## 2. Dataset principal: Smart Home Energy Consumption
 
-Este dataset incorpora variables descriptivas relacionadas con las características físicas de la vivienda, los dispositivos eléctricos y el entorno donde ocurre el consumo.
+El dataset Smart Home Energy Consumption constituye la principal fuente utilizada para la construcción del modelo de Machine Learning.
 
-Entre las variables disponibles se encuentran:
+El dataset original contiene registros de consumo asociados a diferentes hogares y tipos de electrodomésticos.
 
-- Tipo de inmueble
-- Cantidad de habitantes
-- Cantidad y eficiencia de los equipos eléctricos
-- Temperatura exterior
-- Estación del año
-- Consumo energético por dispositivo
+Entre las variables utilizadas durante el proceso de preparación se encuentran:
 
-Esta información permitirá enriquecer el modelo incorporando variables explicativas que no se encuentran presentes en el primer conjunto de datos.
+- `Home ID`
+- `Energy Consumption (kWh)`
+- `Household Size`
+- `Appliance Type`
+- `Outdoor Temperature (°C)`
+- Variables relacionadas con el momento del consumo.
+
+### Transformación a nivel de hogar
+
+El dataset original contenía múltiples registros asociados a un mismo hogar.
+
+Para que la unidad de análisis coincidiera con el problema planteado por EnergiAI y con el contrato de la API, CD2 realizó una transformación agrupando los registros mediante `Home ID`.
+
+Como resultado, cada registro del dataset final representa **un único hogar**.
+
+Durante esta transformación se obtuvieron las siguientes variables:
+
+| Variable original | Variable final | Transformación |
+|---|---|---|
+| `Home ID` | `Home ID` | Identificador del hogar |
+| `Energy Consumption (kWh)` | `consumo_kwh` | Suma del consumo del hogar |
+| `Household Size` | `cantidad_personas` | Valor correspondiente al hogar |
+| `Appliance Type` | `cantidad_equipos` | Conteo de tipos distintos de equipos |
+| `Outdoor Temperature (°C)` | `temperatura_exterior` | Promedio de temperatura |
+| Registros temporales | `uso_horario_pico` | Indicador derivado |
+
+El resultado de esta transformación permitió obtener un dataset consistente con las variables utilizadas posteriormente por el modelo y por el microservicio.
 
 ---
 
-## Complementariedad de los datasets
+## 3. Dataset final utilizado para el modelado
 
-La integración de ambos datasets permitirá combinar dos perspectivas del consumo energético:
+Después del proceso de transformación realizado por CD2, el dataset entregado a CD3 contiene las siguientes variables:
 
-| Dataset | Principal aporte |
-|---------|------------------|
-| Household Power Consumption | Comportamiento temporal del consumo eléctrico |
-| Smart Home Energy Consumption | Características de la vivienda, los habitantes y los equipos eléctricos |
+| Variable | Tipo | Descripción |
+|---|---|---|
+| `Home ID` | Identificador | Identificador único del hogar |
+| `consumo_kwh` | Decimal | Consumo total energético del hogar |
+| `cantidad_personas` | Entero | Cantidad de personas que habitan el hogar |
+| `cantidad_equipos` | Entero | Cantidad de tipos de equipos considerados |
+| `temperatura_exterior` | Decimal | Temperatura exterior promedio |
+| `uso_horario_pico` | Booleano | Indicador del uso predominante durante el horario pico |
 
-La combinación de ambas fuentes permitirá construir un conjunto de datos más representativo para el entrenamiento de los modelos de Machine Learning y el cálculo del Índice de Eficiencia Energética (IEE).
+Este dataset constituye la base utilizada para la construcción del IEE y el entrenamiento del modelo de Machine Learning.
 
 ---
 
-# 6. Estrategia de Integración de Datos
+## 4. Partición del dataset
 
-Con el propósito de construir un modelo de Machine Learning más representativo, no se utilizará un único conjunto de datos como fuente de entrenamiento. En su lugar, se desarrollará un dataset consolidado que integre la información más relevante proveniente de ambos conjuntos de datos seleccionados.
+El dataset Smart Home preparado por CD2 fue dividido en dos conjuntos:
 
-Dado que los datasets poseen estructuras y variables diferentes, la integración no consistirá en una unión directa de registros, sino en un proceso de preparación y armonización de la información. Para ello, se identificarán las variables comunes y complementarias, se estandarizarán formatos y unidades de medida, y se seleccionarán aquellos atributos que aporten mayor capacidad explicativa al modelo.
+- `smart_home_train.csv`
+- `smart_home_test.csv`
 
-El proceso de integración incluirá las siguientes etapas:
+La partición se realizó utilizando una proporción de:
 
-1. Análisis de compatibilidad entre las variables disponibles en ambos datasets
-2. Limpieza y estandarización de nombres, formatos y tipos de datos
-3. Selección de variables relevantes a partir de los resultados del Análisis Exploratorio de Datos (EDA)
-4. Creación de nuevas variables mediante técnicas de Ingeniería de Características (Feature Engineering)
-5. Construcción del dataset consolidado, listo para el entrenamiento y evaluación de los modelos de Machine Learning
+- **80 % para entrenamiento**
+- **20 % para prueba**
 
-Como resultado de este proceso, se obtendrá un conjunto de datos enriquecido que combinará información relacionada con los patrones temporales de consumo, las características de la vivienda, los hábitos de uso y otros factores relevantes para el cálculo del Índice de Eficiencia Energética (IEE).
+La división utilizó `random_state=42` para garantizar la reproducibilidad del proceso.
+
+Además, se verificó que un mismo `Home ID` no apareciera simultáneamente en los conjuntos de entrenamiento y prueba.
+
+### Uso de cada archivo
+
+#### `smart_home_train.csv`
+
+Este archivo se utiliza para:
+
+- construir y entrenar el modelo;
+- realizar el aprendizaje de los patrones;
+- entrenar los algoritmos de clasificación;
+- realizar las evaluaciones correspondientes durante el proceso de desarrollo.
+
+#### `smart_home_test.csv`
+
+Este archivo se utiliza para:
+
+- evaluar el modelo sobre datos que no fueron utilizados durante el entrenamiento;
+- comprobar su capacidad de generalización;
+- detectar posibles problemas de sobreajuste;
+- obtener las métricas finales de evaluación.
+
+El conjunto de prueba no debe utilizarse para entrenar el modelo.
+
+---
+
+## 5. Dataset complementario: Household Power Consumption (UCI)
+
+El dataset Household Power Consumption fue utilizado como fuente complementaria durante la etapa de análisis exploratorio.
+
+Este conjunto contiene mediciones de consumo eléctrico residencial registradas a lo largo del tiempo, permitiendo estudiar el comportamiento energético desde una perspectiva temporal.
+
+Entre los aspectos analizados se encuentran:
+
+- evolución temporal del consumo;
+- comportamiento diario;
+- variaciones durante diferentes horarios;
+- patrones de demanda;
+- comportamiento del consumo en determinados períodos.
+
+### Uso dentro del proyecto
+
+Este dataset no fue integrado directamente con Smart Home para generar el dataset final de entrenamiento.
+
+Su principal función dentro del proyecto fue servir como **referencia para el análisis de patrones temporales del consumo energético**.
+
+En particular, el comportamiento observado en el dataset UCI permitió utilizar el concepto de horario pico como referencia metodológica para la variable:
 
 ```text
-Dataset 1
-(Household Power Consumption)
-│
-│
-▼
-Limpieza y Estandarización
-│
-│
-▼
-Selección de Variables Relevantes
-│
-│
-▼
-Feature Engineering
-│
-│
-▼
-Dataset Consolidado
-│
-▼
-Entrenamiento del Modelo
+uso_horario_pico
 ```
+Esta referencia permitió incorporar al modelo una variable relacionada con el comportamiento del consumo durante períodos de mayor demanda.
+
+---
+
+## 6. Relación entre las fuentes de datos
+
+Las dos fuentes cumplen funciones diferentes dentro de la solución:
+
+| Fuente | Función dentro del proyecto |
+|--------|-----------------------------|
+| Smart Home Energy Consumption | Fuente principal para construir el dataset a nivel de hogar y entrenar el modelo |
+| Household Power Consumption (UCI) | Fuente complementaria para analizar patrones temporales y utilizar el comportamiento del consumo como referencia |
+
+Por lo tanto, la relación entre ambos datasets es metodológica y complementaria, y no corresponde a una unión directa de registros.
+
+Esta decisión permite mantener la consistencia de la unidad de análisis y evitar combinar datasets con estructuras, unidades de observación y características diferentes de manera artificial.
+
+---
+
+## 7. Correspondencia con la API
+
+Una de las decisiones principales del proyecto fue que las variables utilizadas durante el entrenamiento fueran compatibles con las variables que posteriormente recibiría el microservicio.
+
+La correspondencia definida es:
+
+| API | Dataset Smart Home |
+|-----|---------------------|
+| `consumo_kwh` | Consumo total del hogar |
+| `cantidad_personas` | Household Size |
+| `cantidad_equipos` | Cantidad de tipos de Appliance Type |
+| `temperatura_exterior` | Outdoor Temperature (°C) |
+| `uso_horario_pico` | Indicador derivado del comportamiento temporal |
+
+Esta correspondencia permite mantener coherencia entre el proceso de entrenamiento y la etapa de inferencia.
+
+---
+
+## 8. Dataset Maestro
+
+Durante el proceso de preparación de los datos también se construyó un **Dataset Maestro** con información auxiliar utilizada para auditoría, validación y análisis de calidad.
+
+Este dataset contiene estadísticas y variables adicionales relacionadas con el consumo y las características de los hogares.
+
+Las variables auxiliares del Dataset Maestro no forman parte directamente del conjunto oficial utilizado por CD3 para el entrenamiento del modelo.
+
+Su objetivo es facilitar la trazabilidad y validación del proceso de transformación realizado por CD2.
+
+---
+
+## 9. Consideraciones metodológicas
+
+La utilización diferenciada de las fuentes permite evitar una integración artificial de datasets que fueron construidos originalmente con unidades de análisis y estructuras diferentes.
+
+La estrategia adoptada fue:
+
+- Utilizar Smart Home como fuente principal
+- Transformar sus registros originales a nivel de hogar mediante Home ID
+- Construir las variables necesarias para el modelo
+- Generar los conjuntos train y test
+- Utilizar Household Power Consumption (UCI) como referencia para el análisis temporal del consumo
+- Mantener un único dataset principal para el entrenamiento del modelo
+- Mantener las variables del entrenamiento alineadas con el contrato definido para la API
+
+Esta estrategia permite mantener una trazabilidad clara desde los datos originales hasta la inferencia realizada por el microservicio.
+
+---
+
+## 10. Evolución futura de los datos
+
+La arquitectura de EnergiAI permite incorporar nuevos datasets en futuras versiones.
+
+La incorporación de nuevas fuentes podría permitir incluir variables adicionales relacionadas con:
+
+- Comportamiento temporal detallado
+- Estacionalidad
+- Condiciones climáticas
+- Características de los equipos
+- Hábitos de consumo
+- Períodos de mayor demanda
+- Información histórica del hogar
+
+Con nuevos datos será posible reevaluar la relevancia de las variables utilizadas actualmente y determinar si características que presentan menor influencia en el modelo actual pueden adquirir mayor capacidad predictiva.
+
+De esta manera, el modelo actual constituye una primera versión funcional que puede evolucionar mediante la incorporación de información energética más completa y representativa.
