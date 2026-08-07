@@ -1,78 +1,90 @@
-# 11. Modelos de Machine Learning
+# 09 – Modelos de Machine Learning
 
-Con el objetivo de identificar el algoritmo más adecuado para el problema de clasificación del nivel de eficiencia energética, se evaluarán distintos modelos supervisados de Machine Learning.
+Una vez construido el **Índice de Eficiencia Energética (IEE)** y definida la variable objetivo, CD3 realizó el entrenamiento y evaluación de diferentes algoritmos de clasificación.
 
-La estrategia consiste en comenzar con modelos base de fácil interpretación y posteriormente comparar su desempeño con modelos de ensamble más robustos.
+El objetivo fue seleccionar el modelo con mejor desempeño para clasificar los hogares en las categorías **Eficiente, Moderado e Ineficiente**.
 
----
+## Modelos evaluados
 
-## Modelos base
+Se entrenaron tres algoritmos de clasificación:
 
-Los modelos iniciales permitirán establecer una línea base de comparación y comprender el comportamiento general de los datos.
+| Modelo | Accuracy | Precision | Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| Decision Tree | 0.96 | 0.96 | 0.96 | 0.96 |
+| Random Forest | 0.98 | 0.98 | 0.98 | 0.98 |
+| Gradient Boosting | **0.99** | **0.99** | **0.99** | **0.99** |
 
-| Modelo | Justificación |
-|--------|---------------|
-| Regresión Logística | Modelo base para problemas de clasificación. Ofrece alta interpretabilidad y permite establecer una referencia inicial. |
-| Árbol de Decisión | Facilita la interpretación de las reglas de clasificación y permite identificar las variables más relevantes. |
-| Random Forest | Reduce el sobreajuste de los árboles individuales y suele ofrecer un excelente equilibrio entre precisión e interpretabilidad. |
+La evaluación se realizó utilizando el conjunto de prueba entregado por CD2, manteniendo separados los datos utilizados para el entrenamiento y la evaluación.
 
----
+Las métricas fueron calculadas mediante promedio ponderado (`weighted average`), considerando el ligero desbalance existente entre las categorías. 
 
-## Criterios de selección
+## Modelo seleccionado
 
-La elección del modelo definitivo no dependerá únicamente de la exactitud obtenida, sino del equilibrio entre diferentes criterios de evaluación.
+El modelo seleccionado para EnergiAI fue **Gradient Boosting**, al obtener el mejor desempeño en las métricas evaluadas.
 
-Se considerarán aspectos como:
+Además de los resultados cuantitativos, se analizaron las matrices de confusión para verificar el comportamiento del modelo frente a las tres categorías de eficiencia.
 
-- Desempeño predictivo
-- Capacidad de generalización
-- Robustez frente al sobreajuste
-- Interpretabilidad del modelo
-- Tiempo de entrenamiento e inferencia
-- Facilidad de integración dentro del microservicio de Inteligencia Artificial
+Gradient Boosting presentó la menor cantidad de errores, clasificando correctamente la totalidad de los hogares Moderados e Ineficientes y registrando únicamente un error dentro de la categoría Eficiente. 
 
-El modelo que presente el mejor equilibrio entre estos factores será serializado en formato .pkl e integrado en el microservicio desarrollado con FastAPI para su consumo desde el backend.
+Por estos resultados, fue seleccionado como el modelo definitivo de clasificación de EnergiAI y posteriormente serializado para su integración con el microservicio FastAPI.
 
----
+## Importancia de las variables
 
-# 12. Evaluación del Modelo
+Se realizó un análisis de importancia de variables sobre el modelo Gradient Boosting.
 
-Una vez entrenados los modelos de Machine Learning, se realizará un proceso de evaluación y comparación con el objetivo de seleccionar la alternativa que ofrezca el mejor equilibrio entre desempeño, capacidad de generalización e interpretabilidad.
+Los resultados mostraron que:
 
-La evaluación se llevará a cabo utilizando un conjunto de datos independiente del entrenamiento y, cuando sea apropiado, mediante técnicas de validación cruzada (Cross Validation) para estimar la capacidad del modelo de responder correctamente ante datos no vistos previamente.
+1. `consumo_kwh` presenta la mayor influencia.
+2. `cantidad_personas` presenta la segunda mayor influencia.
+3. Las demás variables presentan una influencia considerablemente menor en el modelo actual.
 
-Los modelos candidatos serán comparados utilizando las siguientes métricas de clasificación:
+Este comportamiento es consistente con la metodología utilizada para construir el IEE, donde el consumo absoluto y el consumo relativo por persona constituyen los principales indicadores de eficiencia. 
 
-| Métrica | Descripción | Objetivo |
-|---------|-------------|----------|
-| Accuracy | Proporción de predicciones correctas sobre el total de observaciones. | Medir el desempeño general del modelo. |
-| Precision | Proporción de predicciones positivas correctas respecto al total de predicciones positivas. | Reducir falsos positivos. |
-| Recall | Capacidad del modelo para identificar correctamente los casos positivos. | Reducir falsos negativos. |
-| F1-Score | Media armónica entre Precision y Recall. | Evaluar el equilibrio entre ambas métricas. |
+La menor importancia actual de algunas variables no implica que deban eliminarse del contrato de la API. Estas se mantienen como parte de la estructura de entrada definida para EnergiAI y podrán adquirir mayor relevancia en futuras versiones si se incorporan nuevos datos con mayor variabilidad y capacidad explicativa.
 
----
+## Evaluación del modelo
 
-## Análisis complementario
+La evaluación consideró:
 
-Además de las métricas anteriores, se emplearán herramientas adicionales para comprender el comportamiento del modelo durante el proceso de validación.
+- **Accuracy:** desempeño general de clasificación.
+- **Precision:** proporción de predicciones correctas dentro de cada clase predicha.
+- **Recall:** capacidad para identificar correctamente los casos de cada categoría.
+- **F1 Score:** equilibrio entre Precision y Recall.
+- **Matriz de Confusión:** análisis de aciertos y errores por categoría.
 
-Entre ellas se incluyen:
+Los resultados obtenidos muestran que los tres modelos lograron un desempeño elevado, siendo **Gradient Boosting** el modelo con mejores resultados globales. :contentReference[oaicite:3]{index=3}
 
-- Matriz de Confusión, para analizar los aciertos y errores de clasificación por categoría
-- Curva ROC y Área Bajo la Curva (AUC), cuando el modelo y la naturaleza del problema lo permitan, con el fin de evaluar su capacidad discriminativa
-- Importancia de variables, para identificar cuáles atributos tienen mayor influencia en las predicciones y facilitar la interpretación de los resultados
+## Integración del modelo
 
----
+El modelo seleccionado fue serializado en formato `.pkl` para permitir su utilización durante la inferencia sin repetir el proceso de entrenamiento.
 
-## Criterios para la selección del modelo
+Posteriormente fue integrado en el microservicio desarrollado con **FastAPI**.
 
-La elección del modelo definitivo no dependerá exclusivamente de la métrica de mayor precisión, sino del equilibrio entre los siguientes criterios:
+El flujo de inferencia es:
 
-- Desempeño predictivo
-- Capacidad de generalización
-- Robustez frente al sobreajuste
-- Interpretabilidad
-- Tiempo de entrenamiento e inferencia
-- Facilidad de integración dentro del microservicio desarrollado con FastAPI
+```text
+Datos de entrada
+       ↓
+Microservicio FastAPI
+       ↓
+Gradient Boosting
+       ↓
+Predicción
+       ↓
+Categoría + Probabilidad
+       ↓
+Reglas de negocio
+       ↓
+Respuesta final
+```
+El modelo se encuentra actualmente integrado y funcionando dentro del microservicio de Inteligencia Artificial.
 
-El modelo seleccionado será serializado en formato .pkl e incorporado al microservicio de Inteligencia Artificial para su posterior integración con el backend.
+## Evolución futura
+
+El modelo actual constituye la primera versión predictiva de EnergiAI y sus resultados están condicionados por las características y variabilidad de los datos utilizados durante el entrenamiento.
+
+La incorporación de nuevos datasets permitirá reevaluar la importancia de las variables, el desempeño del modelo y la metodología del IEE.
+
+De esta manera, el modelo podrá evolucionar sin necesidad de modificar el contrato establecido para la API.
+
+
