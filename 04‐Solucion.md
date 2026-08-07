@@ -1,30 +1,41 @@
-# 4. Propuesta de Solución
+# 04 – Solución
 
-Como respuesta a la problemática identificada, se propone el desarrollo de EnergiAI, una solución integral basada en Ciencia de Datos e Inteligencia Artificial para analizar el consumo energético de viviendas y pequeños establecimientos.
+## 1. Descripción de la solución
 
-La propuesta combina técnicas de análisis de datos, ingeniería de características y modelos de Machine Learning para transformar información de consumo en indicadores útiles que faciliten la toma de decisiones por parte del usuario.
+Como respuesta a la problemática identificada, **EnergiAI** implementa una solución integral basada en Ciencia de Datos, Machine Learning e Inteligencia Artificial para analizar información energética de viviendas y pequeños establecimientos.
 
-El componente central de la solución será la construcción de un Índice de Eficiencia Energética (IEE), diseñado para representar el comportamiento energético de cada vivienda mediante un puntaje cuantitativo obtenido a partir de múltiples variables relevantes del consumo.
+La solución combina técnicas de análisis y transformación de datos, Ingeniería de Características (Feature Engineering), construcción de un Índice de Eficiencia Energética (IEE) y modelos de Machine Learning para transformar los datos de entrada en información útil para el usuario.
 
-Con base en este índice, cada registro será clasificado en una de las siguientes categorías:
+El flujo completo permite pasar desde los datos relacionados con el consumo energético hasta una clasificación del nivel de eficiencia y la generación de información complementaria mediante reglas de negocio.
+
+---
+
+## 2. Índice de Eficiencia Energética
+
+El componente central de la metodología de clasificación es el **Índice de Eficiencia Energética (IEE)**.
+
+El IEE permite representar el nivel de eficiencia energética mediante un valor comprendido entre **0 y 100**.
+
+A partir del valor obtenido se establecen tres categorías:
 
 | Rango | Clasificación |
-|-------|---------------|
+|---|---|
 | 80 – 100 | Eficiente |
 | 50 – 79 | Moderado |
 | 0 – 49 | Ineficiente |
 
-A diferencia de una clasificación basada únicamente en reglas fijas o etiquetas arbitrarias, el IEE proporcionará un criterio cuantitativo que permitirá evaluar de forma objetiva el nivel de eficiencia energética de cada caso.
+Estas categorías son utilizadas como referencia para el proceso de clasificación desarrollado durante la etapa de Machine Learning.
 
-El modelo entrenado será desplegado en un microservicio desarrollado con FastAPI, responsable de ejecutar las predicciones y generar recomendaciones inteligentes. Dicho microservicio será consumido por el backend mediante una API REST, permitiendo integrar las capacidades de Inteligencia Artificial dentro de la aplicación de manera desacoplada y escalable.
+La metodología utilizada para construir el IEE, las variables involucradas, la normalización y los criterios de clasificación se encuentran documentados en la sección **07 – IEE**.
 
-Como resultado, el usuario recibirá un análisis completo que incluirá:
+---
 
-- Índice de Eficiencia Energética (IEE)
-- Clasificación del nivel de eficiencia
-- Nivel de confianza de la predicción
-- Estimación del costo energético mensual
-- Proyección del ahorro potencial
-- Recomendaciones personalizadas para optimizar el consumo
+## 3. Modelo de Machine Learning
 
-La solución está diseñada para facilitar su despliegue sobre Oracle Cloud Infrastructure (OCI), permitiendo una arquitectura modular, escalable y preparada para futuras ampliaciones.
+A partir de los datos preparados y de las categorías generadas mediante el IEE, se entrenaron y evaluaron diferentes algoritmos de Machine Learning con el objetivo de seleccionar el modelo más adecuado para la clasificación energética.
+
+El modelo seleccionado fue serializado y posteriormente integrado en el microservicio de Ciencia de Datos mediante el archivo:
+
+```text
+modelo.pkl
+```
