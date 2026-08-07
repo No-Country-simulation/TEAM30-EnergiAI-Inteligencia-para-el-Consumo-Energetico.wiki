@@ -1,98 +1,73 @@
-# 7. Variables del Modelo
+# 07 – Variables del Modelo
 
-La construcción del modelo de Machine Learning partirá de un conjunto inicial de variables seleccionadas a partir del análisis de los datasets disponibles. Estas variables representan diferentes dimensiones del consumo energético y constituyen la base para el cálculo del Índice de Eficiencia Energética (IEE).
+El modelo de Machine Learning utiliza las variables obtenidas a partir de la transformación del dataset **Smart Home** a nivel de hogar.
 
-La selección definitiva de las variables predictoras dependerá de los resultados obtenidos durante el Análisis Exploratorio de Datos (EDA), el análisis de correlación y el proceso de Ingeniería de Características.
+La unidad de análisis es el **hogar**, identificado mediante `Home ID`.
 
-Las variables iniciales consideradas se agrupan de la siguiente manera:
+## Variables utilizadas
 
-**Variables de consumo energético**
-- Consumo mensual de energía (kWh)
-- Horas de mayor consumo (horas pico)
-- Consumo por dispositivo eléctrico
-- Consumo promedio diario
+| Variable | Tipo | Descripción |
+|---|---|---|
+| `consumo_kwh` | Numérica | Consumo total de energía del hogar |
+| `cantidad_personas` | Numérica | Cantidad de personas del hogar |
+| `cantidad_equipos` | Numérica | Cantidad de tipos de equipos eléctricos |
+| `temperatura_exterior` | Numérica | Temperatura exterior promedio |
+| `uso_horario_pico` | Booleana | Indicador de uso predominante durante horario pico |
 
-**Variables de la vivienda**
-- Tipo de inmueble
-- Cantidad de equipos eléctricos
-- Cantidad de habitantes
+Estas variables mantienen correspondencia con los datos que recibe el microservicio FastAPI.
 
-**Variables ambientales**
-- Temperatura exterior promedio
-- Estación del año
+## Correspondencia con los datos originales
 
-**Variables temporales**
-- Día de la semana
-- Mes del año
-- Franja horaria de consumo (cuando esté disponible)
+| Variable final | Origen / transformación |
+|---|---|
+| `consumo_kwh` | Suma de `Energy Consumption (kWh)` por hogar |
+| `cantidad_personas` | `Household Size` |
+| `cantidad_equipos` | Conteo de tipos distintos de `Appliance Type` |
+| `temperatura_exterior` | Promedio de `Outdoor Temperature (°C)` |
+| `uso_horario_pico` | Variable derivada a partir del comportamiento temporal |
 
-Estas variables servirán como punto de partida para el proceso de modelado y posteriormente podrán complementarse mediante nuevas variables derivadas obtenidas durante la etapa de Feature Engineering.
+## Variables no utilizadas por el modelo actual
 
----
+El dataset original contiene otras variables que no forman parte del modelo final, como información temporal detallada, estación del año o características adicionales de los equipos.
 
-## Tabla de Variables Iniciales
-
-| Categoría | Variable | Tipo |
-|-----------|----------|------|
-| Consumo | Consumo mensual (kWh) | Numérica |
-| Consumo | Horas pico | Numérica |
-| Consumo | Consumo por dispositivo | Numérica |
-| Vivienda | Tipo de inmueble | Categórica |
-| Vivienda | Cantidad de habitantes | Numérica |
-| Vivienda | Cantidad de equipos | Numérica |
-| Ambiente | Temperatura exterior | Numérica |
-| Ambiente | Estación del año | Categórica |
-| Tiempo | Día de la semana | Categórica |
-| Tiempo | Mes | Categórica |
+Estas variables podrán evaluarse en futuras versiones si se dispone de nuevos datos que permitan mejorar la capacidad predictiva del modelo.
 
 ---
 
-# 8. Ingeniería de Características (Feature Engineering)
+# 08 – Ingeniería de Características
 
-La Ingeniería de Características (Feature Engineering) constituye una de las etapas más importantes del proyecto, ya que permite transformar los datos originales en variables con mayor capacidad predictiva para los modelos de Machine Learning.
+La Ingeniería de Características permitió transformar el dataset original de Smart Home para obtener información representativa de cada hogar y compatible con el modelo de Machine Learning.
 
-A partir de las variables disponibles en los datasets, se diseñarán nuevos atributos que representen de manera más precisa los hábitos de consumo energético y faciliten el cálculo del Índice de Eficiencia Energética (IEE).
+## Transformaciones principales
 
-Las nuevas variables serán construidas considerando criterios estadísticos, conocimiento del dominio y los resultados obtenidos durante el Análisis Exploratorio de Datos (EDA).
+El proceso realizado por CD2 incluyó:
 
----
+1. Agrupación de los registros mediante `Home ID`.
+2. Obtención del consumo total del hogar.
+3. Conservación de la cantidad de personas.
+4. Conteo de los tipos de equipos eléctricos.
+5. Cálculo de la temperatura exterior promedio.
+6. Construcción del indicador de uso durante horario pico.
+7. Generación de los conjuntos de entrenamiento y prueba.
 
-## Variables originales
+## Variables resultantes
 
-Corresponden a las variables obtenidas directamente de los datasets, sin modificaciones.
+El proceso generó el conjunto de variables utilizado posteriormente por CD3:
 
-Ejemplos:
-- Consumo energético
-- Cantidad de habitantes
-- Cantidad de equipos eléctricos
-- Temperatura exterior
-- Estación del año
-- Tipo de inmueble
+| Variable | Transformación |
+|---|---|
+| `consumo_kwh` | Suma del consumo |
+| `cantidad_personas` | Valor de `Household Size` |
+| `cantidad_equipos` | Conteo de tipos de equipos |
+| `temperatura_exterior` | Promedio de temperatura |
+| `uso_horario_pico` | Indicador derivado |
 
----
+## Relación con el IEE
 
-## Variables transformadas
+Estas variables constituyen la información utilizada para construir el **Índice de Eficiencia Energética (IEE)**.
 
-Se obtendrán mediante procesos de limpieza, normalización o transformación de las variables originales.
+La metodología de normalización, ponderación y clasificación del IEE se encuentra documentada en:
 
-Ejemplos:
-- Consumo energético normalizado
-- Variables categóricas codificadas (Encoding)
-- Variables escaladas para el entrenamiento del modelo
+**07 – IEE**
 
----
-
-## Variables creadas
-
-Se generarán nuevas variables derivadas para enriquecer la información disponible.
-
-| Variable | Descripción |
-|----------|-------------|
-| Consumo por persona | Relación entre el consumo total y la cantidad de habitantes |
-| Consumo por equipo | Consumo promedio asociado a cada equipo eléctrico |
-| Porcentaje de consumo en horario pico | Proporción del consumo realizada durante las horas de mayor demanda |
-| Índice de intensidad energética | Consumo normalizado considerando las características de la vivienda |
-| Consumo esperado | Estimación del consumo teórico según el perfil del hogar |
-| Diferencia entre consumo esperado y real | Indicador del nivel de eficiencia o desperdicio energético |
-
-Estas variables derivadas serán evaluadas mediante técnicas de selección de características para determinar su aporte al rendimiento del modelo predictivo.
+El resultado del Feature Engineering permite mantener una correspondencia entre los datos utilizados durante el entrenamiento y los datos recibidos posteriormente por la API.
