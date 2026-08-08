@@ -2,7 +2,7 @@
 
 Bienvenido a la documentación técnica y funcional de **EnergiAI**, solución desarrollada por el **TEAM30** para el Hackathon G9-LATAM del programa **Oracle Next Education (ONE)**.
 
-Esta Wiki documenta la evolución del proyecto desde el análisis y preparación de los datos hasta la construcción del modelo de Machine Learning y el desarrollo del microservicio REST encargado de realizar las predicciones y aplicar las reglas de negocio.
+Esta Wiki documenta el desarrollo del proyecto desde el análisis y preparación de los datos hasta la construcción del modelo de Machine Learning y el desarrollo del microservicio de Inteligencia Artificial encargado de realizar las predicciones y aplicar las reglas de negocio.
 
 El objetivo de EnergiAI es analizar el consumo energético de hogares, identificar su nivel de eficiencia energética y proporcionar información que permita comprender el comportamiento energético y detectar oportunidades de optimización.
 
@@ -10,16 +10,16 @@ El objetivo de EnergiAI es analizar el consumo energético de hogares, identific
 
 ## Resumen del proyecto
 
-EnergiAI integra diferentes componentes tecnológicos para construir una solución completa de análisis energético:
+EnergiAI integra diferentes componentes tecnológicos para construir una solución de análisis energético:
 
 - **Ciencia de Datos:** Python + Pandas + NumPy + scikit-learn
 - **Machine Learning:** scikit-learn
-- **Microservicio de inferencia:** Python + FastAPI
+- **Microservicio de Inteligencia Artificial:** Python + FastAPI
 - **Backend:** Java + Spring Boot
 - **Base de Datos:** PostgreSQL
 - **Documentación de API Backend:** Swagger / OpenAPI
 
-El proyecto se encuentra actualmente en la etapa de integración entre el **microservicio de Ciencia de Datos** y el **Backend**, con el modelo predictivo y las reglas de negocio ya implementados y funcionando mediante una API REST.
+El modelo predictivo y las reglas de negocio se encuentran implementados dentro del microservicio FastAPI, que expone sus funcionalidades mediante una API REST preparada para ser consumida por el Backend.
 
 ---
 
@@ -29,10 +29,7 @@ El proyecto se encuentra actualmente en la etapa de integración entre el **micr
 Datos de entrada
       │
       ▼
-Preparación y validación de datos
-      │
-      ▼
-Índice de Eficiencia Energética (IEE)
+Validación de datos
       │
       ▼
 Modelo de Machine Learning
@@ -54,35 +51,85 @@ API REST FastAPI
       ▼
 Backend Spring Boot
 ```
+# EnergiAI – Inteligencia para el Consumo Energético
+
+Bienvenido a la documentación técnica y funcional de **EnergiAI**, solución desarrollada por el **TEAM30** para el Hackathon G9-LATAM del programa **Oracle Next Education (ONE)**.
+
+Esta Wiki documenta el desarrollo del proyecto desde el análisis y preparación de los datos hasta la construcción del modelo de Machine Learning y el desarrollo del microservicio de Inteligencia Artificial encargado de realizar las predicciones y aplicar las reglas de negocio.
+
+El objetivo de EnergiAI es analizar el consumo energético de hogares, identificar su nivel de eficiencia energética y proporcionar información que permita comprender el comportamiento energético y detectar oportunidades de optimización.
+
 ---
+
+## Resumen del proyecto
+
+EnergiAI integra diferentes componentes tecnológicos para construir una solución de análisis energético:
+
+- **Ciencia de Datos:** Python + Pandas + NumPy + scikit-learn
+- **Machine Learning:** scikit-learn
+- **Microservicio de Inteligencia Artificial:** Python + FastAPI
+- **Backend:** Java + Spring Boot
+- **Base de Datos:** PostgreSQL
+- **Documentación de API Backend:** Swagger / OpenAPI
+
+El modelo predictivo y las reglas de negocio se encuentran implementados dentro del microservicio FastAPI, que expone sus funcionalidades mediante una API REST preparada para ser consumida por el Backend.
+
+---
+
+## Flujo general de la solución
+
+```text
+Datos de entrada
+      │
+      ▼
+Validación de datos
+      │
+      ▼
+Modelo de Machine Learning
+      │
+      ▼
+Clasificación energética
+      │
+      ▼
+Reglas de negocio
+      │
+      ├── Costo estimado
+      ├── Ahorro potencial
+      ├── Recomendaciones
+      └── Explicación
+      │
+      ▼
+API REST FastAPI
+      │
+      ▼
+Backend Spring Boot
+
+El Índice de Eficiencia Energética (IEE) forma parte de la metodología utilizada para la construcción de las categorías del modelo y se encuentra documentado en la sección correspondiente.
 # Documentación del Proyecto
 
 ## Estructura de la Documentación
 
 La documentación se encuentra organizada por etapas para facilitar la comprensión del proyecto:
 
-1. Objetivos y alcance del proyecto
-2. Solución propuesta
-3. Fuentes y preparación de datos
-4. Variables utilizadas
-5. Índice de Eficiencia Energética (IEE)
-6. Pipeline de Ciencia de Datos
-7. Modelos y evaluación
-8. Motor de recomendaciones
-9. Impacto económico
-10. API REST y microservicio de inferencia
+1. Documentación técnica general
+2. Objetivos y alcance del proyecto
+3. Solución propuesta
+4. Fuentes y preparación de datos
+5. Variables utilizadas
+6. Índice de Eficiencia Energética (IEE)
+7. Pipeline de Ciencia de Datos
+8. Modelos y evaluación
+9. Motor de recomendaciones
+10. Impacto económico
 11. Integración con Backend
 12. Despliegue en Oracle Cloud Infrastructure (OCI)
-13. Resultados
-14. Conclusiones
+13. Conclusiones
 
-Cada sección describe las decisiones técnicas y metodológicas correspondientes a la etapa del proyecto.
+Cada sección describe las decisiones técnicas y metodológicas correspondientes a las diferentes etapas del proyecto.
 
 ---
 
 ## Estado actual del proyecto
-
-El desarrollo se encuentra organizado en diferentes etapas:
 
 | Etapa | Estado |
 |-------|--------|
@@ -93,7 +140,7 @@ El desarrollo se encuentra organizado en diferentes etapas:
 | Integración con Backend | 🔄 Pendiente |
 | Despliegue e integración en OCI | 🔄 Pendiente |
 
-> **Nota:** El microservicio de Ciencia de Datos ya cuenta con el modelo predictivo integrado y expone los resultados mediante una API REST. La siguiente etapa consiste en realizar su integración con el Backend desarrollado en Spring Boot.
+> **Nota:** El microservicio de Inteligencia Artificial se encuentra implementado, con el modelo predictivo integrado, las reglas de negocio aplicadas y el endpoint REST funcionando. La siguiente etapa corresponde a su integración con el Backend desarrollado en Spring Boot.
 
 ---
 
@@ -113,5 +160,4 @@ El desarrollo se encuentra organizado en diferentes etapas:
 - Juan Esteban Rodríguez Aranda
 
 ### QA Tester
-- Walter Cosme Teje
-
+- Walter Cosme Tejerina
