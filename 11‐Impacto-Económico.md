@@ -1,40 +1,93 @@
-# 14. Impacto Económico y Ahorro Potencial
+# 11. Impacto Económico
 
-Además de clasificar el nivel de eficiencia energética, EnergiAI proporcionará una estimación del impacto económico asociado al consumo eléctrico de la vivienda o establecimiento.
+EnergiAI complementa el análisis energético con una estimación del impacto económico asociado al consumo de la vivienda.
 
-Como referencia para el desarrollo del hackathon, se utilizará la tarifa energética establecida en las bases del proyecto:
+El microservicio de Inteligencia Artificial calcula el costo mensual estimado utilizando el consumo energético recibido y una tarifa de referencia configurable.
 
-**Costo mensual estimado = Consumo mensual (kWh) × 0.75 USD**
+## Costo mensual estimado
 
-Este cálculo permitirá transformar el consumo energético en un indicador económico fácilmente interpretable por el usuario.
+El costo energético se calcula mediante la siguiente fórmula:
 
----
+**Costo mensual = consumo_kwh × tarifa energética**
 
-## Estimación del ahorro potencial
+La tarifa utilizada por defecto en el proyecto es:
 
-A partir de las recomendaciones generadas por el sistema, se realizará una proyección del ahorro económico potencial que podría alcanzarse si el usuario implementa las acciones sugeridas.
+**0.75 USD/kWh**
 
-Es importante destacar que esta estimación representa un escenario proyectado y dependerá de factores como:
-
-- El grado de adopción de las recomendaciones.
-- Los hábitos reales de consumo del usuario.
-- Las condiciones particulares de la vivienda.
-- Las variaciones en la tarifa energética.
-
-Por este motivo, el valor mostrado deberá interpretarse como una estimación orientativa y no como un ahorro garantizado.
+Este valor se encuentra configurado en el microservicio y puede modificarse sin alterar el modelo de Machine Learning.
 
 ---
 
-## Información financiera presentada al usuario
+## Ahorro potencial
 
-La respuesta generada por el sistema incluirá, entre otros, los siguientes indicadores:
+El sistema también calcula una estimación del ahorro económico potencial a partir de la categoría energética obtenida por el modelo.
 
-| Indicador | Descripción |
-|-----------|-------------|
-| Consumo mensual estimado | Energía consumida durante el período analizado. |
-| Costo mensual estimado | Valor calculado utilizando la tarifa de referencia del hackathon. |
-| Índice de Eficiencia Energética (IEE) | Puntaje obtenido por el modelo. |
-| Nivel de eficiencia | Clasificación del consumo (Eficiente, Moderado o Ineficiente). |
-| Ahorro potencial estimado | Proyección económica basada en la implementación de las recomendaciones. |
+Los porcentajes definidos como reglas de negocio son:
 
-La incorporación de estos indicadores permitirá que el usuario no solo comprenda su nivel de eficiencia energética, sino también el posible impacto económico de adoptar hábitos de consumo más sostenibles.
+| Categoría | Ahorro potencial estimado |
+|-----------|---------------------------|
+| Eficiente | 5 % |
+| Moderado | 10 % |
+| Ineficiente | 20 % |
+
+El cálculo se realiza mediante:
+
+**Ahorro mensual = costo mensual × porcentaje de ahorro**
+
+Mientras que el ahorro anual se obtiene mediante:
+
+**Ahorro anual = ahorro mensual × 12**
+
+Estos valores representan una estimación del potencial de ahorro y no constituyen una garantía, ya que el ahorro real dependerá de los hábitos del usuario, las condiciones de la vivienda y la implementación de las recomendaciones.
+
+---
+
+## Ejemplo
+
+Para un hogar con un consumo de **420 kWh**, el costo mensual estimado sería:
+
+**420 × 0.75 = 315 USD**
+
+Si el modelo clasifica el hogar como **Moderado**, se aplica un ahorro potencial del 10 %:
+
+**315 × 0.10 = 31.50 USD**
+
+El ahorro potencial anual sería:
+
+**31.50 × 12 = 378 USD**
+
+Por lo tanto, el resultado podría incluir:
+
+| Indicador | Resultado |
+|-----------|-----------|
+| Consumo | 420 kWh |
+| Costo mensual estimado | 315 USD |
+| Categoría | Moderado |
+| Ahorro potencial mensual | 31.50 USD |
+| Ahorro potencial anual | 378 USD |
+
+---
+
+## Información económica en la respuesta de la API
+
+El microservicio incorpora estos indicadores dentro de la respuesta final para que el Backend pueda utilizarlos en la aplicación.
+
+Entre los principales datos se encuentran:
+
+- Consumo energético
+- Categoría energética
+- Costo estimado mensual
+- Ahorro potencial mensual
+- Ahorro potencial anual
+
+De esta manera, EnergiAI permite relacionar el comportamiento energético con su posible impacto económico y facilita que el usuario comprenda el beneficio potencial de aplicar las recomendaciones generadas por el sistema.
+
+---
+
+## Consideraciones
+
+Los cálculos económicos se implementan como reglas de negocio independientes del modelo de Machine Learning.
+
+El modelo determina la categoría energética y su probabilidad. Posteriormente, el microservicio utiliza dicha categoría para aplicar las reglas correspondientes de ahorro y calcular los indicadores económicos.
+
+Esta separación permite modificar posteriormente la tarifa o los porcentajes de ahorro sin necesidad de volver a entrenar el modelo.
