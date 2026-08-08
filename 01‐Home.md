@@ -111,19 +111,20 @@ El Índice de Eficiencia Energética (IEE) forma parte de la metodología utiliz
 
 La documentación se encuentra organizada por etapas para facilitar la comprensión del proyecto:
 
-1. Documentación técnica general
-2. Objetivos y alcance del proyecto
-3. Solución propuesta
-4. Fuentes y preparación de datos
-5. Variables utilizadas
-6. Índice de Eficiencia Energética (IEE)
-7. Pipeline de Ciencia de Datos
-8. Modelos y evaluación
-9. Motor de recomendaciones
-10. Impacto económico
-11. Integración con Backend
-12. Despliegue en Oracle Cloud Infrastructure (OCI)
-13. Conclusiones
+1. Home (Principal)
+2. Documentación técnica general
+3. Objetivos y alcance del proyecto
+4. Solución propuesta
+5. Fuentes y preparación de datos
+6. Variables utilizadas
+7. Índice de Eficiencia Energética (IEE)
+8. Pipeline de Ciencia de Datos
+9. Modelos y evaluación
+10. Motor de recomendaciones
+11. Impacto económico
+12. Integración con Backend
+13. Despliegue en Oracle Cloud Infrastructure (OCI)
+14. Conclusiones
 
 Cada sección describe las decisiones técnicas y metodológicas correspondientes a las diferentes etapas del proyecto.
 
