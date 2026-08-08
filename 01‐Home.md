@@ -1,3 +1,4 @@
+
 # EnergiAI – Inteligencia para el Consumo Energético
 
 Bienvenido a la documentación técnica y funcional de **EnergiAI**, solución desarrollada por el **TEAM30** para el Hackathon G9-LATAM del programa **Oracle Next Education (ONE)**.
@@ -50,59 +51,8 @@ API REST FastAPI
       │
       ▼
 Backend Spring Boot
+
 ```
-# EnergiAI – Inteligencia para el Consumo Energético
-
-Bienvenido a la documentación técnica y funcional de **EnergiAI**, solución desarrollada por el **TEAM30** para el Hackathon G9-LATAM del programa **Oracle Next Education (ONE)**.
-
-Esta Wiki documenta el desarrollo del proyecto desde el análisis y preparación de los datos hasta la construcción del modelo de Machine Learning y el desarrollo del microservicio de Inteligencia Artificial encargado de realizar las predicciones y aplicar las reglas de negocio.
-
-El objetivo de EnergiAI es analizar el consumo energético de hogares, identificar su nivel de eficiencia energética y proporcionar información que permita comprender el comportamiento energético y detectar oportunidades de optimización.
-
----
-
-## Resumen del proyecto
-
-EnergiAI integra diferentes componentes tecnológicos para construir una solución de análisis energético:
-
-- **Ciencia de Datos:** Python + Pandas + NumPy + scikit-learn
-- **Machine Learning:** scikit-learn
-- **Microservicio de Inteligencia Artificial:** Python + FastAPI
-- **Backend:** Java + Spring Boot
-- **Base de Datos:** PostgreSQL
-- **Documentación de API Backend:** Swagger / OpenAPI
-
-El modelo predictivo y las reglas de negocio se encuentran implementados dentro del microservicio FastAPI, que expone sus funcionalidades mediante una API REST preparada para ser consumida por el Backend.
-
----
-
-## Flujo general de la solución
-
-```text
-Datos de entrada
-      │
-      ▼
-Validación de datos
-      │
-      ▼
-Modelo de Machine Learning
-      │
-      ▼
-Clasificación energética
-      │
-      ▼
-Reglas de negocio
-      │
-      ├── Costo estimado
-      ├── Ahorro potencial
-      ├── Recomendaciones
-      └── Explicación
-      │
-      ▼
-API REST FastAPI
-      │
-      ▼
-Backend Spring Boot
 
 El Índice de Eficiencia Energética (IEE) forma parte de la metodología utilizada para la construcción de las categorías del modelo y se encuentra documentado en la sección correspondiente.
 # Documentación del Proyecto
